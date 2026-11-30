@@ -10,6 +10,39 @@ decorations_theme_variant = "Dark"
 program = "/usr/bin/zsh"
 args = ["-l"]
 
+# Hack instead of the JetBrainsMono set in common.toml. Overriding here rather
+# than editing common.toml keeps macOS untouched — later imports win.
+#
+# Why: JetBrainsMono has the tallest vertical metrics of every mono Nerd Font
+# measured — 1.320 em row height, tied with RobotoMono at the top of a field of
+# 20 — so its rows read tall on this machine. Hack is 1.164 em. At size 12 on
+# this display (2560x1440, 96 DPI, scale 1.0, so 12pt = a 16px em) that is
+# 21px -> 19px per row, about four extra lines in a full-height window.
+#
+# Hack is a drop-in rather than a redesign: x-height 0.547 em against
+# JetBrainsMono's 0.550, and cell width 0.602 against 0.600. Glyphs stay the
+# same visual size and the column count does not move — only the leading
+# shrinks. The "Mono" variant is required here for the same single-cell icon
+# reason documented in common.toml.
+[font]
+normal      = { family = "Hack Nerd Font Mono", style = "Regular" }
+bold        = { family = "Hack Nerd Font Mono", style = "Bold" }
+italic      = { family = "Hack Nerd Font Mono", style = "Italic" }
+bold_italic = { family = "Hack Nerd Font Mono", style = "Bold Italic" }
+
+# Cancel the 1px inter-cell padding set in common.toml. That value suits the
+# Mac's font rendering; on Ubuntu it reads as loose, stretched tracking.
+#
+# y is 0, not the -1 this file carried while JetBrainsMono was active. That -1
+# existed only to claw back a pixel of JetBrainsMono's excess row height, and
+# Hack does not need it: its ink extent is 1.250 em against a 1.164 em row,
+# where JetBrainsMono's was 1.520 em against 1.320 em. Far less overflow to
+# begin with, so negative y here would clip descenders and icon glyphs for no
+# gain the typeface has not already delivered.
+[font.offset]
+x = 0
+y = 0
+
 # URL hints — opener is the platform-specific part.
 [[hints.enabled]]
 command = "xdg-open"

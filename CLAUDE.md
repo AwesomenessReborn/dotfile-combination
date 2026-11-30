@@ -60,8 +60,12 @@ files. Later imports win, hence the order common → colors → platform. Missin
 imports are skipped at INFO level, which is what lets one entry point import both
 platform files. Full explanation in `alacritty/README.md`.
 
-Font: JetBrainsMono Nerd Font **Mono** variant (single-cell icons — required for
-Alacritty's fixed grid). Palette shared with `iterm2/`.
+Font is platform-split: **Hack Nerd Font Mono** on Ubuntu (set in `linux.toml`),
+**JetBrainsMono Nerd Font Mono** on macOS (the `common.toml` base). Always the
+**Mono** variant — single-cell icons, required for Alacritty's fixed grid.
+Ubuntu diverges because JetBrainsMono's 1.320 em row height is the tallest of any
+mono Nerd Font measured; Hack's 1.164 em shortens rows without changing glyph size
+or column count. Palette shared with `iterm2/`.
 
 ### Tmux (`tmux/`)
 Mouse enabled, status bar at top, true color, Catppuccin Mocha theme via tpm. Vim-style pane navigation (`h/j/k/l`).
