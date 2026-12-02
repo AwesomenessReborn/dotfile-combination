@@ -23,8 +23,10 @@ FNM_PATH="/opt/homebrew/opt/fnm/bin"
 command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
 
 # ST ISPU toolchain (pinned for reproducible builds)
-export ISPU_TOOLCHAIN="/Users/hareee234/Dev/tools/ispu-toolchain-1.6.0-universal2-mac"
-export PATH="$ISPU_TOOLCHAIN/bin:$PATH"
+if [[ -d "$HOME/Dev/tools/ispu-toolchain-1.6.0-universal2-mac/bin" ]]; then
+  export ISPU_TOOLCHAIN="$HOME/Dev/tools/ispu-toolchain-1.6.0-universal2-mac"
+  export PATH="$ISPU_TOOLCHAIN/bin:$PATH"
+fi
 
 # zsh-autosuggestions — brew (macOS) or system/user paths (Linux)
 for _zsh_autosuggest in \

@@ -6,4 +6,6 @@ if [[ -z "${ZPROFILE_SOURCED:-}" ]]; then
 
   [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
   export PATH="$HOME/.local/bin:$PATH"
+  # Go-installed tools (protobuf/gRPC generators, gopls).
+  export PATH="$PATH:$HOME/go/bin"
 fi
