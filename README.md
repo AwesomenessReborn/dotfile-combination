@@ -22,6 +22,20 @@ dotfile-combination/
 └── README.md       This file
 ```
 
+## Machines
+
+Machine records track configuration, pending work, and platform-specific notes.
+Each record has its own inspection or update date; this index is not a live audit.
+
+| Machine / SSH alias | Role | Setup record |
+|---|---|---|
+| `personal-linux` / `HARI-LINUX-PC` | Personal Linux development machine | [HARI-LINUX-PC-SETUP.md](HARI-LINUX-PC-SETUP.md) |
+| `MEMS` | Shared Ubuntu work machine | [MEMS-SETUP.md](MEMS-SETUP.md) |
+| `memsmini` | Shared GPU training workstation; hareee234 administers it | [MEMSMINI-SETUP.md](MEMSMINI-SETUP.md) |
+
+SSH aliases are maintained in [`ssh/config`](ssh/config). An alias existing does
+not mean that machine has received every configuration in this repository.
+
 ## Usage
 
 Clone the repo and manually copy configs to their standard locations on the target machine. See the config details below for where each file belongs.

@@ -46,8 +46,9 @@ Collect only non-sensitive facts:
 - Availability and versions of relevant tools such as Git, Zsh, Homebrew or the
   platform package manager, OpenCode, Claude Code, tmux, Neovim, oh-my-posh,
   Conda, fnm, Node.js, and common terminal utilities
-- Machine-specific setup documents that may apply, including `MEMS-SETUP.md` and
-  `HARI-LINUX-PC-SETUP.md`
+- Machine-specific setup documents that may apply, including `MEMS-SETUP.md`,
+  `HARI-LINUX-PC-SETUP.md`, and `MEMSMINI-SETUP.md` (SSH alias `memsmini`,
+  hostname `MEMSmini`; shared training workstation administered by hareee234)
 
 Do not inspect credential contents while gathering this inventory.
 
