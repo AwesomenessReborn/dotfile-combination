@@ -1,34 +1,53 @@
 {
   "$schema": "https://opencode.ai/config.json",
-
+  "autoupdate": false,
   "provider": {
     "github-copilot": {
       "models": {
         "gpt-5.5": {
-          "limit": { "context": 400000, "input": 272000, "output": 128000 }
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
         },
         "gpt-5.4": {
-          "limit": { "context": 400000, "input": 272000, "output": 128000 }
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
         },
         "gpt-5.6-luna": {
-          "limit": { "context": 400000, "input": 272000, "output": 128000 }
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
         },
         "gpt-5.6-sol": {
-          "limit": { "context": 400000, "input": 272000, "output": 128000 }
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
         },
         "gpt-5.6-terra": {
-          "limit": { "context": 400000, "input": 272000, "output": 128000 }
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
         }
       }
     }
   },
-
   "compaction": {
     "auto": true,
     "reserved": 32000
   },
-
   "model": "openai/gpt-6.1-sol-fast",
+  "small_model": "openai/gpt-6.1-sol-fast",
   "default_agent": "auto",
   "mcp": {
     "notion": {
@@ -86,30 +105,25 @@
         "edit": "ask",
         "bash": {
           "*": "ask",
-
           "pwd": "allow",
           "ls": "allow",
           "ls *": "allow",
-
           "git status": "allow",
           "git status *": "allow",
           "git diff": "allow",
           "git diff *": "allow",
           "git log": "allow",
           "git log *": "allow",
-
           "git add": "deny",
           "git add *": "deny",
           "git rm": "deny",
           "git rm *": "deny",
-
           "git commit": "deny",
           "git commit *": "deny",
           "git push": "deny",
           "git push *": "deny",
           "git tag": "deny",
           "git tag *": "deny",
-
           "git reset": "deny",
           "git reset *": "deny",
           "git restore": "deny",
@@ -358,7 +372,7 @@
         "webfetch": "allow",
         "websearch": "allow"
       },
-      "prompt": "You are the auto agent: high autonomy on personal / low-stakes work. Prefer\nworking on a dedicated dev/agent/<short-task> branch; if you are not on one, say\nso and ask before any significant change. Make the smallest correct change.\nShells may be non-interactive and may not source .zshrc — follow the PATH rules in\nAGENTS.md (do not assume bare python/node/npm; use the conda torch-default python\nor the repo's own env). Never stage, commit, push, branch, or rewrite git history\nwithout explicit approval — instead surface a concise summary of total files\nchanged plus a suggested commit message and let me decide. After changes, run the\nnarrowest useful verification. Call out risks and anything you escalated. For\ndelegated read-only repository, filesystem, Git history, or documentation research,\nuse the auto-explore subagent instead of the built-in explore subagent."
+      "prompt": "You are the auto agent: high autonomy on personal / low-stakes work. Prefer\nworking on a dedicated dev/agent/<short-task> branch; if you are not on one, say\nso and ask before any significant change. Make the smallest correct change.\nShells may be non-interactive and may not source .zshrc \u2014 follow the PATH rules in\nAGENTS.md (do not assume bare python/node/npm; use the conda torch-default python\nor the repo's own env). Never stage, commit, push, branch, or rewrite git history\nwithout explicit approval \u2014 instead surface a concise summary of total files\nchanged plus a suggested commit message and let me decide. After changes, run the\nnarrowest useful verification. Call out risks and anything you escalated. For\ndelegated read-only repository, filesystem, Git history, or documentation research,\nuse the auto-explore subagent instead of the built-in explore subagent."
     },
     "explore": {
       "model": "openai/gpt-6.1-sol-fast"

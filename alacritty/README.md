@@ -15,7 +15,7 @@ features configured here on purpose.
 | `common.toml` | Shared base: window, font, scrolling, cursor, selection, keybindings |
 | `colors-iterm2-dark.toml` | Active palette — iTerm2 "Default" dark, same as `../iterm2/` |
 | `colors-catppuccin-mocha.toml` | Alternate palette, not active |
-| `linux.toml` | Ubuntu only — `zsh` path, `Full` decorations, `xdg-open` URL hints |
+| `linux.toml` | Ubuntu only — `zsh` path, `Full` decorations, Hack font override, `xdg-open` URL hints |
 | `macos.toml` | macOS only — `option_as_alt`, `Buttonless` decorations, Command bindings, `open` URL hints |
 
 ## How the layering works
@@ -64,31 +64,70 @@ cp alacritty.toml common.toml colors-*.toml macos.toml ~/.config/alacritty/
 
 ## Font
 
-**JetBrainsMono Nerd Font**, size 12 (13 on macOS).
+The font is **the one setting that differs by platform**, so it lives in two
+places:
 
-The `Mono` variant is required, not optional: its icon glyphs are constrained to a
-single cell, which is what Alacritty's fixed grid needs. The plain
-`JetBrainsMono Nerd Font` variant has double-width icons that get clipped.
-The exact family string is `JetBrainsMono Nerd Font Mono`.
+| Platform | Family | Size | Set in |
+|---|---|---|---|
+| Ubuntu | **Hack Nerd Font Mono** | 12 | `linux.toml` (overrides the base) |
+| macOS | **JetBrainsMono Nerd Font Mono** | 13 | `common.toml` (the base) |
+
+The `Mono` variant is required on both, not optional: its icon glyphs are
+constrained to a single cell, which is what Alacritty's fixed grid needs. The
+plain (non-`Mono`) Nerd Font variants have double-width icons that get clipped.
+Use the exact family strings above.
+
+### Why Ubuntu diverges
+
+JetBrainsMono has the tallest vertical metrics of every mono Nerd Font measured —
+**1.320 em row height**, tied with RobotoMono at the top of a field of 20 — so its
+rows read tall on the Linux box. Hack is **1.164 em**. At size 12 on that display
+(2560x1440, 96 DPI, scale 1.0, so 12pt = a 16px em) it is **21px → 19px per row**,
+about four extra lines in a full-height window.
+
+Hack is a drop-in rather than a redesign:
+
+| | JetBrainsMono | Hack |
+|---|---|---|
+| row height | 1.320 em | **1.164 em** |
+| x-height | 0.550 em | 0.547 em |
+| cell width | 0.600 em | 0.602 em |
+| ink extent | 1.520 em | 1.250 em |
+
+Glyphs stay the same visual size and the column count does not move — only the
+leading shrinks. The smaller ink-vs-row overflow is also why `linux.toml` now
+sets `font.offset.y = 0`; the old `-1` existed purely to claw back a pixel of
+JetBrainsMono's excess height.
+
+macOS is left on JetBrainsMono deliberately: the complaint was specific to Linux
+rendering. To make the Mac match, move the `[font]` block from `linux.toml` up
+into `common.toml`.
+
+### Install — Ubuntu
 
 ```bash
-mkdir -p ~/.local/share/fonts/JetBrainsMonoNerdFont
+mkdir -p ~/.local/share/fonts/hack-nerd-font-mono
 cd /tmp
-curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
-unzip -o -j JetBrainsMono.zip 'JetBrainsMonoNerdFontMono-*.ttf' \
-  -d ~/.local/share/fonts/JetBrainsMonoNerdFont
+curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip
+unzip -o -j Hack.zip 'HackNerdFontMono-*.ttf' \
+  -d ~/.local/share/fonts/hack-nerd-font-mono
 fc-cache -f ~/.local/share/fonts
-fc-match "JetBrainsMono Nerd Font Mono:style=Regular"   # should NOT report a fallback
+fc-match "Hack Nerd Font Mono:style=Regular"   # should NOT report a fallback
 ```
 
-On macOS, `brew install --cask font-jetbrains-mono-nerd-font`.
+### Install — macOS
+
+```bash
+brew install --cask font-jetbrains-mono-nerd-font
+```
 
 > This supersedes the RobotoMono Nerd Font noted in `../iterm2/README.md`, which
 > describes the older iTerm2 profile. The *palette* there is still the source of
 > truth; only the font changed.
 
-**Alacritty does not render ligatures**, so JetBrains Mono's `->` `!=` `===` show
-as separate glyphs. That is a known Alacritty limitation, not a broken install.
+**Alacritty does not render ligatures**, so ligature-bearing faces show `->` `!=`
+`===` as separate glyphs. That is a known Alacritty limitation, not a broken
+install. (Moot on Ubuntu now — Hack has no ligatures to begin with.)
 
 ## Building Alacritty from source (Ubuntu)
 
