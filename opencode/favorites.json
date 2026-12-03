@@ -1,0 +1,7 @@
+[
+  {"providerID": "openai", "modelID": "gpt-6.1-sol"},
+  {"providerID": "openai", "modelID": "gpt-6.2-sol"},
+  {"providerID": "openai", "modelID": "gpt-6.2-astra"},
+  {"providerID": "github-copilot", "modelID": "gpt-6.2-sol"},
+  {"providerID": "github-copilot", "modelID": "gpt-6.2-astra"}
+]
