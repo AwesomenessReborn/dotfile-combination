@@ -35,7 +35,7 @@
             "{{ if eq .Icon \"\\uf179\" }}#FFFFFF{{ end }}",
             "{{ if eq .Icon \"\\uf31b\" }}#E95420{{ end }}",
             "{{ if eq .Icon \"\\uf17c\" }}#FCC624{{ end }}",
-            "{{ if eq .Icon \"\\uf313\" }}#0078D6{{ end }}"
+            "{{ if eq .Icon \"\\ue62a\" }}#0078D6{{ end }}"
           ],
           "template": " {{ .Icon }}"
         },
