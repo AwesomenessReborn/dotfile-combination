@@ -14,7 +14,7 @@
         {
           "properties": {
             "cache_duration": "none",
-            "time_format": "15:04"
+            "time_format": "15:04:05"
           },
           "template": "[{{ .CurrentDate | date .Format }}]",
           "foreground": "#E5C07B",
@@ -31,6 +31,12 @@
           "type": "os",
           "style": "plain",
           "foreground": "#ABB2BF",
+          "foreground_templates": [
+            "{{ if eq .Icon \"\\uf179\" }}#FFFFFF{{ end }}",
+            "{{ if eq .Icon \"\\uf31b\" }}#E95420{{ end }}",
+            "{{ if eq .Icon \"\\uf17c\" }}#FCC624{{ end }}",
+            "{{ if eq .Icon \"\\ue62a\" }}#0078D6{{ end }}"
+          ],
           "template": " {{ .Icon }}"
         },
         {
