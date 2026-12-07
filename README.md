@@ -40,6 +40,19 @@ not mean that machine has received every configuration in this repository.
 
 Clone the repo and manually copy configs to their standard locations on the target machine. See the config details below for where each file belongs.
 
+### macOS packages
+
+`Brewfile` lists the Homebrew formulae, casks, and Nerd Fonts this setup expects.
+Install or verify them with:
+
+```bash
+brew bundle --file ~/Dev/dotfile-combination/Brewfile          # install missing
+brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose  # report only
+```
+
+Miniconda is intentionally not in the Brewfile: install it with the official
+installer to `~/miniconda3`, which the shell and agent configs expect.
+
 > **Legacy script:** `archive/install.sh` exists as an optional convenience script that can auto-install dependencies and create symlinks, but the primary workflow is manual copy/transfer.
 
 ### AI-guided setup on a new machine
