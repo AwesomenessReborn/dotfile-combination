@@ -58,18 +58,24 @@ if [[ -r "$HOME/Dev/backup-framework/terminal-dashboard.zsh" ]]; then
 fi
 
 
-export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/bin
+# STM32CubeProgrammer CLI — only when the app is installed
+_stm32_prg="/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/bin"
+[[ -d "$_stm32_prg" ]] && export STM32_PRG_PATH="$_stm32_prg"
+unset _stm32_prg
+
+# mactop built from a local checkout of the fork (override with MACTOP_SRC)
+MACTOP_SRC="${MACTOP_SRC:-$HOME/Dev/projects/public/mactop/mactop}"
 
 mactopb() {
   if [[ -t 2 ]]; then
     printf "\n⚠️  Using build-from-source mactop\n" >&2
     sleep 1.5
   fi
-  /Users/hareee234/Dev/projects/public/mactop/mactop/mactop "$@"
+  "$MACTOP_SRC/mactop" "$@"
 }
 
 mactop_build_if_needed() {
-  local repo="/Users/hareee234/Dev/projects/public/mactop/mactop"
+  local repo="$MACTOP_SRC"
   local bin="$repo/mactop"
   local newest_source=""
   local src
@@ -107,7 +113,7 @@ mactop_build_if_needed() {
 
   (
     cd "$repo" || exit 1
-    /opt/homebrew/bin/go build -o mactop main.go
+    go build -o mactop main.go
   )
 }
 
@@ -117,7 +123,7 @@ mactopbr() {
     sleep 1.5
   fi
   mactop_build_if_needed || return 1
-  /Users/hareee234/Dev/projects/public/mactop/mactop/mactop "$@"
+  "$MACTOP_SRC/mactop" "$@"
 }
 
 # mac-health: low-noise system health check (throttled to once per 3h, skips tmux)
