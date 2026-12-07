@@ -34,12 +34,13 @@ Where each config in the repo belongs on the system:
 | `opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
 | `opencode/agents/` | `~/.config/opencode/agents/` |
 | `opencode/skills/` | `~/.config/opencode/skills/` |
+| `scripts/mac-health.sh` | `~/.local/bin/mac-health` (macOS only) |
 
 ## Architecture
 
 ### Shell (`zsh/`)
 - `.zprofile`: Homebrew init (macOS only)
-- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, and neofetch on login. Contains a custom `_show_backup_status()` widget that reads `~/Dev/backup-framework/last-backup-status`.
+- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it runs the backup dashboard from `~/Dev/backup-framework/terminal-dashboard.zsh` (guarded; that file is not in the backup repo) and a throttled `mac-health` check. Loads `~/.zshrc.local` and iTerm2 shell integration when present.
 
 ### Neovim (`nvim/`)
 Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). All config is in `init.lua` (lazy.nvim bootstrap + plugin declarations) with modular plugin files under `lua/kickstart/plugins/`. User-added plugins go in `lua/custom/plugins/init.lua`.

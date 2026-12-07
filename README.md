@@ -83,7 +83,10 @@ See `alacritty/README.md` for the full layering explanation and install steps.
 
 ### `zsh/`
 - `.zprofile` — Homebrew env (macOS)
-- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, backup status widget
+- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, backup dashboard
+  (`~/Dev/backup-framework/terminal-dashboard.zsh`, if present), throttled `mac-health` check
+- `scripts/mac-health.sh` — macOS health check; install with
+  `ln -s ~/Dev/dotfile-combination/scripts/mac-health.sh ~/.local/bin/mac-health`
 
 > **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, miniconda at `~/miniconda3`, fnm via brew. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
 
@@ -106,10 +109,13 @@ Custom oh-my-posh prompt theme — see `ohmyposh/README.md` for full segment doc
 - Install on Linux: `curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin`
 
 ### `btop/`
-btop++ resource monitor config. Catppuccin-themed.
+btop++ resource monitor config. Gruvbox Dark theme. Copy rather than symlink:
+btop rewrites `btop.conf` on exit (`save_config_on_exit = true`). Same for `htop/htoprc`.
 
 ### `neofetch/`
 Custom neofetch display config showing OS, CPU, GPU, memory, shell, and terminal info.
+Linux only in practice: neofetch is no longer in Homebrew, and macOS uses
+`fastfetch` (default config, not tracked yet).
 
 ### `htop/`
 htop process monitor preferences — column layout, sort order, color scheme.
@@ -118,13 +124,15 @@ htop process monitor preferences — column layout, sort order, color scheme.
 - `Default-dark.itermcolors` / `Default-light.itermcolors` — importable iTerm2 color presets
 - `alacritty-colors.toml` — same palette for Alacritty on Linux
 - `kitty-colors.conf` — same palette for Kitty on Linux
-- Font: **RobotoMono Nerd Font** at 12pt (install from [nerdfonts.com](https://www.nerdfonts.com/font-downloads))
+- Font: **RobotoMono Nerd Font Mono** at 12pt on the Default profile
+- Margins (global): side 12 px, top/bottom 8 px
 - 5% transparency, blinking cursor, bold+italic enabled, 120×45 default window
 
-> **Linux:** iTerm2 is macOS-only. **Resolved:** standardized on Alacritty for both
-> platforms — see `alacritty/`, which is now the maintained config. The palette here
-> is still the source of truth; `alacritty/colors-iterm2-dark.toml` is the port of it.
-> The RobotoMono font note below is superseded by JetBrainsMono Nerd Font.
+> **macOS:** iTerm2 is the terminal in daily use; see `iterm2/README.md` for how to
+> reapply the font and margins on a clean install.
+> **Linux:** iTerm2 is macOS-only, so Linux uses Alacritty (`alacritty/`). The palette
+> here is the source of truth; `alacritty/colors-iterm2-dark.toml` is the port of it.
+> Alacritty's fonts (JetBrainsMono / Hack) apply only to Alacritty.
 
 ### `claude/`
 Claude Code global config reference (macOS paths — adjust for Linux):
