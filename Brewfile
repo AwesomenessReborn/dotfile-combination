@@ -35,6 +35,10 @@ cask "tailscale-app"      # tailnet for ssh/config hosts: personal-linux, MEMS, 
 cask "iterm2"
 cask "claude-code@latest"
 cask "typewhisper/tap/typewhisper"
+cask "google-drive"       # Drive for desktop: syncs ~/Dev, Documents, Desktop, Downloads (replaces rclone backup)
+cask "google-chrome"
+cask "discord"
+cask "spotify"
 
 # Fonts (Nerd Font "Mono" variants)
 cask "font-roboto-mono-nerd-font"     # iTerm2 profile font
