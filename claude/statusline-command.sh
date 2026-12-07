@@ -46,7 +46,7 @@ make_bar() {
   printf "%b" "$out"
 }
 
-time_str=$(date +"%H:%M")
+time_str=$(date +"%H:%M:%S")
 user=$(whoami)
 host=$(hostname -s)
 
