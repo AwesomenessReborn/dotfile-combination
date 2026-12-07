@@ -120,6 +120,12 @@ mactopbr() {
   "$MACTOP_SRC/mactop" "$@"
 }
 
+# Login banner: fastfetch (config: fastfetch/config.jsonc, mirrors the old neofetch one).
+# Interactive terminal shells only, and not in tmux panes or agent/IDE subshells.
+if [[ -o interactive && -t 1 && -z "${TMUX:-}" ]] && command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi
+
 # mac-health: low-noise system health check (throttled to once per 3h, skips tmux)
 if [[ -o interactive && -z "${TMUX:-}" ]] && command -v mac-health >/dev/null 2>&1; then
   MAC_HEALTH_LAST="/tmp/.mac_health_last_run_${USER}"

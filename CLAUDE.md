@@ -24,7 +24,8 @@ Where each config in the repo belongs on the system:
 | `alacritty/` | `~/.config/alacritty` — **platform-selective**, see below |
 | `ohmyposh/` | `~/.config/ohmyposh` |
 | `btop/` | `~/.config/btop` |
-| `neofetch/config.conf` | `~/.config/neofetch/config.conf` |
+| `neofetch/config.conf` | `~/.config/neofetch/config.conf` (Linux) |
+| `fastfetch/` | `~/.config/fastfetch` (macOS login banner) |
 | `htop/htoprc` | `~/.config/htop/htoprc` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `claude/settings.json` | `~/.claude/settings.json` |
@@ -40,7 +41,7 @@ Where each config in the repo belongs on the system:
 
 ### Shell (`zsh/`)
 - `.zprofile`: Homebrew init (macOS only)
-- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it runs a throttled `mac-health` check. (The rclone backup dashboard was removed in 2026-12; macOS backups now use Google Drive for desktop — see README "Backups".) Loads `~/.zshrc.local` and iTerm2 shell integration when present.
+- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it shows a fastfetch banner (interactive terminals only, not in tmux) and runs a throttled `mac-health` check. (The rclone backup dashboard was removed in 2026-12; macOS backups now use Google Drive for desktop — see README "Backups".) Loads `~/.zshrc.local` and iTerm2 shell integration when present.
 
 ### Neovim (`nvim/`)
 Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). All config is in `init.lua` (lazy.nvim bootstrap + plugin declarations) with modular plugin files under `lua/kickstart/plugins/`. User-added plugins go in `lua/custom/plugins/init.lua`.
@@ -97,7 +98,7 @@ paths or Mac-only values and must be **adapted, not copied**, on Linux:
 | `alacritty/macos.toml` | Copy `linux.toml` instead — see the Alacritty section above |
 
 Safe to copy verbatim on either platform: `nvim/`, `tmux/`, `btop/`, `htop/`,
-`neofetch/`, `ohmyposh/`, `claude/statusline-command.sh` (branches on `uname`),
+`neofetch/`, `fastfetch/`, `ohmyposh/`, `claude/statusline-command.sh` (branches on `uname`),
 `claude/skills/`, `opencode/agents/`, `opencode/skills/`.
 
 Linux shell overrides should go in `~/.zshrc.local` — **except** on `hari-linux-pc`,

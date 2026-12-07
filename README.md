@@ -14,7 +14,8 @@ dotfile-combination/
 ├── ssh/            SSH client config (no private keys)
 ├── ohmyposh/       oh-my-posh prompt theme (default.json)
 ├── btop/           btop resource monitor config
-├── neofetch/       neofetch display config
+├── neofetch/       neofetch display config (Linux)
+├── fastfetch/      fastfetch login banner (macOS; mirrors the neofetch layout)
 ├── htop/           htop process monitor config
 ├── iterm2/         iTerm2 color scheme (.itermcolors) + Linux equivalents (Alacritty, Kitty)
 ├── claude/         Claude Code instructions, settings, statusline, and skills
@@ -83,7 +84,8 @@ See `alacritty/README.md` for the full layering explanation and install steps.
 
 ### `zsh/`
 - `.zprofile` — Homebrew env (macOS)
-- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, throttled `mac-health` check
+- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, fastfetch login banner
+  (interactive terminals only, skipped in tmux), throttled `mac-health` check
 - `scripts/mac-health.sh` — macOS health check; install with
   `ln -s ~/Dev/dotfile-combination/scripts/mac-health.sh ~/.local/bin/mac-health`
 
@@ -113,8 +115,13 @@ btop rewrites `btop.conf` on exit (`save_config_on_exit = true`). Same for `htop
 
 ### `neofetch/`
 Custom neofetch display config showing OS, CPU, GPU, memory, shell, and terminal info.
-Linux only in practice: neofetch is no longer in Homebrew, and macOS uses
-`fastfetch` (default config, not tracked yet).
+Linux only in practice: neofetch is no longer in Homebrew, so macOS uses fastfetch.
+
+### `fastfetch/`
+`config.jsonc` — the macOS login banner run by `.zshrc`. Same fields as
+`neofetch/config.conf` (OS, host, kernel, uptime, packages, shell, resolution,
+DE/WM/theme, terminal + font, CPU, GPU, memory in MiB, color blocks).
+Symlink: `ln -s ~/Dev/dotfile-combination/fastfetch ~/.config/fastfetch`.
 
 ### `htop/`
 htop process monitor preferences — column layout, sort order, color scheme.

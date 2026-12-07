@@ -1,0 +1,43 @@
+// fastfetch — login banner run by zsh/.zshrc (replaces neofetch, removed from Homebrew).
+// Modules and options mirror neofetch/config.conf so the banner looks the same.
+// Deployed by symlink: ~/.config/fastfetch -> <repo>/fastfetch
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "auto"                 // neofetch: image_source="auto", ascii_distro="auto"
+  },
+  "display": {
+    "separator": ": ",               // neofetch: separator=":"
+    "size": {
+      "maxPrefix": "MB",             // neofetch: memory_unit="mib"
+      "binaryPrefix": "iec",
+      "ndigits": 0                   // whole MiB, like neofetch
+    }
+  },
+  "modules": [
+    "title",                         // title_fqdn="off" → short hostname (fastfetch default)
+    "separator",                     // neofetch "underline"
+    "os",                            // includes arch (os_arch="on")
+    "host",                          // neofetch "Host" model
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",                         // shows version (shell_version="on")
+    "display",                       // neofetch "Resolution"
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "terminal",
+    "terminalfont",
+    "cpu",                           // cpu_temp="off" is the fastfetch default
+    "gpu",
+    {
+      "type": "memory",
+      "format": "{used} / {total}"   // memory_percent="off"
+    },
+    "break",
+    "colors"                         // neofetch "cols"
+  ]
+}
