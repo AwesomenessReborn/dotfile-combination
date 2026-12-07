@@ -83,8 +83,7 @@ See `alacritty/README.md` for the full layering explanation and install steps.
 
 ### `zsh/`
 - `.zprofile` — Homebrew env (macOS)
-- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, backup dashboard
-  (`~/Dev/backup-framework/terminal-dashboard.zsh`, if present), throttled `mac-health` check
+- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, throttled `mac-health` check
 - `scripts/mac-health.sh` — macOS health check; install with
   `ln -s ~/Dev/dotfile-combination/scripts/mac-health.sh ~/.local/bin/mac-health`
 
@@ -175,4 +174,17 @@ cp ~/.config/foo/config.toml dotfile-combination/foo/config.toml
 - SSH private keys are **not** tracked (`ssh/id_*` is in `.gitignore`)
 - API keys / tokens → use a `.env` file + add to `.gitignore`
 - Machine-specific settings → use `~/.zshrc.local` (not tracked)
-- **rclone** (`~/.config/rclone/rclone.conf`) contains OAuth tokens — **not tracked**. Set up manually: `rclone config` and authenticate with Google Drive
+- **rclone** (`~/.config/rclone/rclone.conf`) contains OAuth tokens — **not tracked**. Only needed to read the legacy `My Drive/backups/dev/` archive from a machine without the Drive app.
+
+## Backups (macOS)
+
+Google Drive for desktop (`google-drive` cask, signed in by hand) syncs `~/Dev`,
+Documents, Desktop and Downloads; add them under Drive → Preferences → **My Mac**.
+This replaced the rclone/cron backup and its terminal dashboard in 2026-12.
+
+- It is a **live mirror**, not a restore point: deletions and corruption sync too
+  (Drive trash keeps 30 days). Use Time Machine for point-in-time restores.
+- GitHub stays the source of truth for code; Drive covers uncommitted work.
+- Each Mac syncs its own `~/Dev`. Don't share one synced Dev folder between machines.
+- On a clean install, restore projects **before** adding `~/Dev` to Drive sync: copy
+  `My Drive/backups/dev/` (legacy archive) into an empty `~/Dev/projects` in Finder.

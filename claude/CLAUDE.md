@@ -6,8 +6,8 @@
 
 | Type | Where | How |
 |---|---|---|
-| Dev code / projects | `/Dev/projects/` (local) | Git push to GitHub always |
-| Build artifacts | Excluded everywhere | .gitignore / .rclone-exclude |
+| Dev code / projects | `~/Dev/projects/` (local) | Git push to GitHub always; `~/Dev` also synced by Google Drive for desktop |
+| Build artifacts | Never committed | `.gitignore` (Drive sync copies them too, so prune `node_modules`/`.venv` you don't need) |
 | Research data, CSVs, recordings | `My Drive/...` (cloud only) | Google Drive desktop app, streamed on demand |
 
 **Rules:**
@@ -27,7 +27,13 @@
 - 512GB SSD — streaming data from Google Drive avoids filling local disk
 - Large files (CSVs, recordings) stay in cloud, available on demand
 - Code is small, fast to work with locally, and version-controlled via Git
-- rclone backup of /Dev/projects is a secondary safety net (in case of uncommitted local work)
+- Google Drive for desktop syncs `~/Dev`, Documents, Desktop and Downloads (Drive → **Computers**,
+  not My Drive) as a secondary safety net for uncommitted work. It is a live mirror, not a
+  point-in-time backup: deletions and corruption sync too (Drive trash keeps 30 days).
+- Each Mac syncs its own `~/Dev`; never point two machines at the same synced Dev folder —
+  move code between machines with git.
+- `My Drive/backups/dev/` is the **legacy rclone archive** (replaced 2026-12). Read-only
+  restore source; don't write to it or run the old rclone scripts.
 
 ## Python / Conda Environment
 

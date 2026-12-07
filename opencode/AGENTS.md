@@ -37,11 +37,15 @@
   - use a config module (e.g. `config.py`) that reads data paths from a `.env` file
   - provide a `.env.example` template so teammates can set their own local paths
   - personal/local paths must never appear in committed files
-- The `backups/dev/` folder appears in the streamed Google Drive mount at
-  `My Drive/backups/dev/` but takes negligible local disk — files are
-  metadata-only until opened. This is expected and not a duplication issue.
+- `~/Dev` is synced by Google Drive for desktop (appears under Drive →
+  Computers). It mirrors deletions, so it is a safety net for uncommitted
+  work, not a point-in-time backup — git/GitHub remains the source of truth.
+- `My Drive/backups/dev/` is the legacy rclone archive (replaced 2026-12).
+  It appears in the streamed mount but takes negligible local disk — files are
+  metadata-only until opened. Treat it as read-only; don't run the old rclone
+  backup scripts.
 - `st-work` has two distinct roles: `My Drive/st-work/` is the data archive
   (CSVs, recordings, shareable via Drive links), while
-  `/Dev/projects/st-work/` is the code home (repos on GitHub, backed up via
-  rclone). Same folder names appear in both but contain different content —
-  this is by design.
+  `~/Dev/projects/st-work/` is the code home (repos on GitHub, synced via
+  Google Drive for desktop). Same folder names appear in both but contain
+  different content — this is by design.

@@ -40,7 +40,7 @@ Where each config in the repo belongs on the system:
 
 ### Shell (`zsh/`)
 - `.zprofile`: Homebrew init (macOS only)
-- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it runs the backup dashboard from `~/Dev/backup-framework/terminal-dashboard.zsh` (guarded; that file is not in the backup repo) and a throttled `mac-health` check. Loads `~/.zshrc.local` and iTerm2 shell integration when present.
+- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it runs a throttled `mac-health` check. (The rclone backup dashboard was removed in 2026-12; macOS backups now use Google Drive for desktop — see README "Backups".) Loads `~/.zshrc.local` and iTerm2 shell integration when present.
 
 ### Neovim (`nvim/`)
 Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). All config is in `init.lua` (lazy.nvim bootstrap + plugin declarations) with modular plugin files under `lua/kickstart/plugins/`. User-added plugins go in `lua/custom/plugins/init.lua`.

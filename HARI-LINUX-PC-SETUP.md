@@ -45,7 +45,7 @@ Last updated: 2026-08-16
 | Alacritty migration | Not installed. Repo standardizes on it for both platforms; requires JetBrainsMono Nerd Font **Mono** variant. Decide what happens to kitty. |
 | `~/.ssh/config` | Doesn't exist — copy from `ssh/config`, remove `UseKeychain yes` (macOS-only) |
 | git credential helper | `~/.gitconfig` has **no** credential helper section at all on this machine. Add one using plain `gh` (not the Homebrew path) after `gh auth login`. |
-| rclone / cloud data | Not configured. No Google Drive mount on Linux (macOS-only app). Blocks porting `_show_backup_status()`. |
+| rclone / cloud data | Not configured. No Google Drive mount on Linux (macOS-only app). (The backup status widget this blocked was removed in 2026-12; nothing to port.) |
 
 ---
 
