@@ -34,6 +34,7 @@ brew "opencode"
 cask "tailscale-app"      # tailnet for ssh/config hosts: personal-linux, MEMS, memsmini
 cask "iterm2"
 cask "claude-code@latest"
+cask "claude"             # Claude desktop app
 cask "typewhisper/tap/typewhisper"
 cask "google-drive"       # Drive for desktop: syncs ~/Dev, Documents, Desktop, Downloads (replaces rclone backup)
 cask "google-chrome"
