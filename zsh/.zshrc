@@ -51,12 +51,6 @@ unset _zsh_autosuggest
 # _print_disk /     "/"
 # _print_disk /home "/home"
 
-# Backup dashboard widget (macOS only — guarded so a missing file doesn't error)
-if [[ -r "$HOME/Dev/backup-framework/terminal-dashboard.zsh" ]]; then
-  source "$HOME/Dev/backup-framework/terminal-dashboard.zsh"
-  terminal_dashboard_startup
-fi
-
 
 # STM32CubeProgrammer CLI — only when the app is installed
 _stm32_prg="/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/bin"
