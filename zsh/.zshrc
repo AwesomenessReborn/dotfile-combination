@@ -139,6 +139,12 @@ if [[ -o interactive && -z "${TMUX:-}" ]] && command -v mac-health >/dev/null 2>
 fi
 
 # Per-machine overrides (not tracked in dotfiles) — Linux paths, work-box tweaks, etc.
-[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+# iTerm2 shell integration. An if-block rather than `test && source`, so a missing
+# file doesn't leave startup exiting 1 (oh-my-posh would show xERROR on the first prompt).
+if [[ -r "$HOME/.iterm2_shell_integration.zsh" ]]; then
+  source "$HOME/.iterm2_shell_integration.zsh"
+fi
