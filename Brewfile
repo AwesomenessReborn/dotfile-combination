@@ -30,6 +30,10 @@ brew "go"                 # mactop source builds (mactopbr), ~/go/bin on PATH
 brew "rclone"             # ~/Dev/backup-framework Google Drive backup
 brew "opencode"
 
+# Python — conda envs live in ~/.local/share/conda (set in ~/.condarc), outside the
+# cask prefix, so `brew upgrade` can't remove them. Scripts find conda via conda-exec.
+cask "miniconda"
+
 # Apps
 cask "tailscale-app"      # tailnet for ssh/config hosts: personal-linux, MEMS, memsmini
 cask "iterm2"

@@ -50,8 +50,11 @@ brew bundle --file ~/Dev/dotfile-combination/Brewfile          # install missing
 brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose  # report only
 ```
 
-Miniconda is intentionally not in the Brewfile: install it with the official
-installer to `~/miniconda3`, which the shell and agent configs expect.
+Miniconda comes from the `miniconda` cask. Before creating environments, make sure
+`~/.condarc` sets `envs_dirs` and `pkgs_dirs` to `~/.local/share/conda/…`: the cask's
+own prefix is replaced on upgrade, so environments stored inside it would be lost.
+Shell and agent configs locate conda through `scripts/conda-exec.sh` (#7), never a
+hardcoded path.
 
 > **Legacy script:** `archive/install.sh` exists as an optional convenience script that can auto-install dependencies and create symlinks, but the primary workflow is manual copy/transfer.
 
