@@ -91,6 +91,9 @@ See `alacritty/README.md` for the full layering explanation and install steps.
 - `scripts/conda-exec.sh` — finds the conda install (standalone or Homebrew) and runs it;
   used by `.zshrc` and agent instructions. Install with
   `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec`
+- `conda/condarc` — conda config: **conda-forge only** (strict priority; no Anaconda ToS),
+  envs and package cache in `~/.local/share/conda/` so cask upgrades can't remove them.
+  Install with `ln -s ~/Dev/dotfile-combination/conda/condarc ~/.condarc`
 
 > **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, fnm via brew. Conda is located by `scripts/conda-exec.sh` (install it to `~/.local/bin/conda-exec`), so no conda path is hardcoded. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
 
@@ -167,7 +170,13 @@ same name remain separate when their platform-specific frontmatter differs.
 2. **gh CLI auth** — `gh auth login`
 3. **Nerd Font** — install **JetBrainsMono Nerd Font** (the `Mono` variant) for icons in nvim + oh-my-posh. Exact commands in `alacritty/README.md`.
 4. **conda/miniconda** — install separately: https://docs.conda.io/en/latest/miniconda.html
-   (any location `scripts/conda-exec.sh` knows), then `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec`.
+   (any location `scripts/conda-exec.sh` knows; on macOS the `miniconda` cask), then
+   `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec` and
+   `ln -s ~/Dev/dotfile-combination/conda/condarc ~/.condarc`.
+   The install's own `.condarc` lists `channels: [defaults]`, and conda **merges** channel
+   lists rather than overriding them, so also run (again after every `brew upgrade --cask miniconda`):
+   `conda-exec config --file "$(conda-exec info --base)/.condarc" --remove channels defaults`
+   — then `conda-exec config --show channels` should list only `conda-forge`.
    See `docs/conda-decoupling.md`.
 5. **Ubuntu: `.zshrc.local`** — create `~/.zshrc.local` with Linux overrides and add `source ~/.zshrc.local` to the bottom of `~/.zshrc`
 6. **Tailscale** — `curl -fsSL https://tailscale.com/install.sh | sh` then `sudo tailscale up` to join your tailnet

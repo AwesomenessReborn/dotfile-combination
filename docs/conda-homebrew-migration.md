@@ -43,7 +43,8 @@ cp ~/.condarc ~/conda-migration/ 2>/dev/null; cp ~/.conda/environments.txt ~/con
 Back these exports up to `My Drive/` (they're data) or commit the `.yml` files to the repo that owns each env.
 
 ### 2. Put envs outside the Caskroom
-In `~/.condarc`:
+Now tracked as `conda/condarc` (symlinked to `~/.condarc`; also sets conda-forge-only
+channels — see README step 4 for removing `defaults` from the cask's own `.condarc`). Key part:
 ```yaml
 envs_dirs:
   - ~/.local/share/conda/envs

@@ -1,0 +1,19 @@
+# ~/.condarc — symlink to this file:
+#   ln -s ~/Dev/dotfile-combination/conda/condarc ~/.condarc
+#
+# conda-forge only, strict priority:
+#   - free for any use; no Anaconda Terms of Service to accept (unlike `defaults`)
+#   - where conda's maintained PyTorch builds now live
+#   - one channel per env avoids defaults/conda-forge ABI mixing
+# Note: the Homebrew cask's `base` env was built from `defaults`. Don't install into
+# base; update conda itself with `brew upgrade --cask miniconda`.
+channels:
+  - conda-forge
+channel_priority: strict
+
+# Keep envs and the package cache outside the install prefix, so a cask upgrade,
+# reinstall, or `brew uninstall` can't take the environments with it.
+envs_dirs:
+  - ~/.local/share/conda/envs
+pkgs_dirs:
+  - ~/.local/share/conda/pkgs
