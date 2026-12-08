@@ -88,8 +88,11 @@ See `alacritty/README.md` for the full layering explanation and install steps.
   (interactive terminals only, skipped in tmux), throttled `mac-health` check
 - `scripts/mac-health.sh` — macOS health check; install with
   `ln -s ~/Dev/dotfile-combination/scripts/mac-health.sh ~/.local/bin/mac-health`
+- `scripts/conda-exec.sh` — finds the conda install (standalone or Homebrew) and runs it;
+  used by `.zshrc` and agent instructions. Install with
+  `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec`
 
-> **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, miniconda at `~/miniconda3`, fnm via brew. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
+> **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, fnm via brew. Conda is located by `scripts/conda-exec.sh` (install it to `~/.local/bin/conda-exec`), so no conda path is hardcoded. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
 
 ### `git/`
 - `.gitconfig` — name, email, default branch `main`, gh credential helper
@@ -164,6 +167,8 @@ same name remain separate when their platform-specific frontmatter differs.
 2. **gh CLI auth** — `gh auth login`
 3. **Nerd Font** — install **JetBrainsMono Nerd Font** (the `Mono` variant) for icons in nvim + oh-my-posh. Exact commands in `alacritty/README.md`.
 4. **conda/miniconda** — install separately: https://docs.conda.io/en/latest/miniconda.html
+   (any location `scripts/conda-exec.sh` knows), then `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec`.
+   See `docs/conda-decoupling.md`.
 5. **Ubuntu: `.zshrc.local`** — create `~/.zshrc.local` with Linux overrides and add `source ~/.zshrc.local` to the bottom of `~/.zshrc`
 6. **Tailscale** — `curl -fsSL https://tailscale.com/install.sh | sh` then `sudo tailscale up` to join your tailnet
 7. **OpenSSH server** — `sudo apt install -y openssh-server && sudo systemctl enable --now ssh` for remote access over Tailscale or LAN

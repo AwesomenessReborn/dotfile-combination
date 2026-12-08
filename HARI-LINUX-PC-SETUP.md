@@ -56,8 +56,8 @@ These files in the repo are Mac-specific and will regress this machine if copied
 
 | Repo file | Problem on Linux |
 |---|---|
-| `claude/CLAUDE.md` | `/Users/hareee234/...` conda + Google Drive CloudStorage paths, Homebrew fnm |
-| `opencode/AGENTS.md` | `/Users/hareee234/miniconda3/envs/torch-default/...` |
+| `claude/CLAUDE.md` | Google Drive CloudStorage paths, Homebrew fnm; default env `torch-default` (this machine uses `torch5070`) |
+| `opencode/AGENTS.md` | Default env `torch-default` (this machine uses `torch5070`); needs `scripts/conda-exec.sh` at `~/.local/bin/conda-exec` |
 | `opencode/opencode.json` | `github-copilot` provider + `openai/gpt-5.6-sol` — neither is available here; this machine authenticates `opencode-go` only |
 | `zsh/.zshrc`, `zsh/.zprofile` | Homebrew paths |
 | `git/.gitconfig` | `/opt/homebrew/bin/gh` credential helper |

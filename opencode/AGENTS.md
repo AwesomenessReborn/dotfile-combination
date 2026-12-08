@@ -17,9 +17,14 @@
 ## Python
 - Prefer the repo's own environment if one is defined.
 - If no project-specific environment exists, use:
-  `/Users/hareee234/miniconda3/envs/torch-default/bin/python`
-  or
-  `/Users/hareee234/miniconda3/bin/conda run -n torch-default python`
+  `~/.local/bin/conda-exec run --no-capture-output -n torch-default python`
+  (`conda-exec` locates the conda install; never hardcode its path).
+- Install packages with
+  `~/.local/bin/conda-exec run --no-capture-output -n torch-default python -m pip install <pkg>`.
+- If a tool needs an absolute interpreter path, resolve it:
+  `~/.local/bin/conda-exec run -n torch-default python -c 'import sys; print(sys.executable)'`.
+- If `conda-exec` or `torch-default` is missing, stop and report it; never fall back to
+  system or Homebrew Python.
 - Do not rely on bare `python` or `conda activate`.
 
 ## Node

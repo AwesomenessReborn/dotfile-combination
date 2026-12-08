@@ -1,10 +1,16 @@
 [[ -r ~/.zprofile ]] && source ~/.zprofile
 
-if [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
-    . "$HOME/miniconda3/etc/profile.d/conda.sh"
-else
-    export PATH="$HOME/miniconda3/bin:$PATH"
-fi
+# Conda: the install location is resolved by conda-exec (scripts/conda-exec.sh,
+# deployed to ~/.local/bin), so this works for standalone and Homebrew installs.
+# ${exe:A:h:h} resolves symlinks (Homebrew's /opt/homebrew/bin/conda) to the base
+# prefix. Sourcing conda.sh defines `conda activate` without auto-activating base
+# and without the Python startup cost of `eval "$(conda shell.zsh hook)"`.
+# No conda found -> skip silently (no fallback Python is put on PATH).
+_conda_exe=$CONDA_EXE
+[[ -x "$_conda_exe" ]] || _conda_exe=$(conda-exec --print 2>/dev/null)
+[[ -n "$_conda_exe" && -r "${_conda_exe:A:h:h}/etc/profile.d/conda.sh" ]] \
+  && . "${_conda_exe:A:h:h}/etc/profile.d/conda.sh"
+unset _conda_exe
 
 command -v oh-my-posh >/dev/null 2>&1 && eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/default.json)"
 

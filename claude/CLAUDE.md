@@ -37,14 +37,19 @@
 
 ## Python / Conda Environment
 
-- Miniconda3 at `/Users/hareee234/miniconda3` (Apple Silicon, osx-arm64)
-- Default environment for all Python work: **`torch-default`** (Python 3.12.12, PyTorch 2.9.1, NumPy, Pandas, Matplotlib, Jupyter, Google Cloud SDKs, 150+ packages)
-- Other envs: `base` (py3.13.9), `sample` (py3.11.14)
-- **Claude Code subshells are non-interactive — `.zshrc` is NOT sourced.** `conda activate` and bare `python` will both fail.
-- **ALWAYS use one of these patterns:**
-  1. Direct path (preferred): `/Users/hareee234/miniconda3/envs/torch-default/bin/python script.py`
-  2. conda run: `/Users/hareee234/miniconda3/bin/conda run -n torch-default python script.py`
-- Install packages: `/Users/hareee234/miniconda3/bin/conda run -n torch-default pip install <pkg>`
+- Miniconda (Apple Silicon, osx-arm64). **Its install location is an implementation detail** —
+  never hardcode it. `~/.local/bin/conda-exec` finds conda (standalone or Homebrew) and runs it.
+- Default environment for all Python work: **`torch-default`**. List envs with
+  `~/.local/bin/conda-exec env list`.
+- **Agent subshells may be non-interactive — `.zshrc` may not be sourced.** Don't rely on
+  `conda activate` or bare `python`.
+- **ALWAYS use these patterns:**
+  - Run: `~/.local/bin/conda-exec run --no-capture-output -n torch-default python script.py`
+  - Install packages: `~/.local/bin/conda-exec run --no-capture-output -n torch-default python -m pip install <pkg>`
+  - Need an absolute interpreter path (IDE, tool config)? Resolve it, don't hardcode it:
+    `~/.local/bin/conda-exec run -n torch-default python -c 'import sys; print(sys.executable)'`
+- If `conda-exec` or `torch-default` is missing, stop and report it. Never fall back to system
+  or Homebrew Python.
 - Never attempt bare `python`, `which python`, or `conda activate` in Bash tool calls
 
 ## Oh-My-Posh Prompt Theme

@@ -72,10 +72,11 @@ if git -C "$cwd" --no-optional-locks rev-parse --is-inside-work-tree >/dev/null 
 fi
 
 # --- Python / Conda (contextual, mirrors omp "python" segment) ---
+# No conda install paths here: an active env is found via $CONDA_PREFIX, and the
+# default env via conda's own registry file (no conda subprocess on every render).
 py_seg=""
 if [ -n "$CONDA_DEFAULT_ENV" ]; then
-  conda_python="$HOME/miniconda3/envs/${CONDA_DEFAULT_ENV}/bin/python"
-  [ "$CONDA_DEFAULT_ENV" = "base" ] && conda_python="$HOME/miniconda3/bin/python"
+  conda_python="${CONDA_PREFIX:+$CONDA_PREFIX/bin/python}"
   py_ver=""
   [ -x "$conda_python" ] && py_ver=$("$conda_python" --version 2>&1 | awk '{print $2}')
   py_seg=" \033[38;5;190m\xee\x88\xb5 ${CONDA_DEFAULT_ENV}${py_ver:+ ($py_ver)}\033[0m"
@@ -85,7 +86,8 @@ elif [ -n "$VIRTUAL_ENV" ]; then
   [ -x "$venv_python" ] && py_ver=$("$venv_python" --version 2>&1 | awk '{print $2}')
   py_seg=" \033[38;5;190m\xee\x88\xb5 $(basename "$VIRTUAL_ENV")${py_ver:+ ($py_ver)}\033[0m"
 elif [ -f "$cwd/pyproject.toml" ] || [ -f "$cwd/requirements.txt" ] || ls "$cwd"/*.py >/dev/null 2>&1; then
-  conda_python="$HOME/miniconda3/envs/torch-default/bin/python"
+  conda_python=$(grep -m1 '/torch-default$' "$HOME/.conda/environments.txt" 2>/dev/null)
+  conda_python="${conda_python:+$conda_python/bin/python}"
   py_ver=""
   [ -x "$conda_python" ] && py_ver=$("$conda_python" --version 2>&1 | awk '{print $2}')
   py_seg=" \033[38;5;190m\xee\x88\xb5 torch-default${py_ver:+ ($py_ver)}\033[0m"
