@@ -48,6 +48,7 @@ cask "discord"
 cask "spotify"
 cask "notion"
 cask "visual-studio-code"  # also links the `code` CLI
+cask "android-studio"      # links the `studio` CLI; bundles a JDK (JBR); self-updates
 
 # Fonts (Nerd Font "Mono" variants)
 cask "font-roboto-mono-nerd-font"     # iTerm2 profile font
