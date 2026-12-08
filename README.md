@@ -41,6 +41,24 @@ not mean that machine has received every configuration in this repository.
 
 Clone the repo and manually copy configs to their standard locations on the target machine. See the config details below for where each file belongs.
 
+### macOS packages
+
+`Brewfile` lists the Homebrew formulae, casks, and Nerd Fonts this setup expects.
+Install or verify them with:
+
+```bash
+brew bundle --file ~/Dev/dotfile-combination/Brewfile          # install missing
+brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose  # report only
+```
+
+Miniconda comes from the `miniconda` cask. Before creating environments, make sure
+`~/.condarc` sets `envs_dirs` and `pkgs_dirs` to `~/.local/share/conda/…`: the cask's
+own prefix is replaced on upgrade, so environments stored inside it would be lost.
+The pieces that wire the cask up arrive with #7: `scripts/conda-exec.sh` (locates
+conda so no config hardcodes its path) and the tracked `conda/condarc`. Until #7 is
+merged, `zsh/.zshrc`, `claude/CLAUDE.md` and `opencode/AGENTS.md` still expect the
+legacy `~/miniconda3` install.
+
 > **Legacy script:** `archive/install.sh` exists as an optional convenience script that can auto-install dependencies and create symlinks, but the primary workflow is manual copy/transfer.
 
 ### AI-guided setup on a new machine
