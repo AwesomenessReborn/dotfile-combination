@@ -27,11 +27,12 @@ brew "htop"
 
 # Dev tooling
 brew "go"                 # mactop source builds (mactopbr), ~/go/bin on PATH
-brew "rclone"             # ~/Dev/backup-framework Google Drive backup
+brew "rclone"             # read-only access to the legacy My Drive/backups/dev archive
 brew "opencode"
 
-# Python — conda envs live in ~/.local/share/conda (set in ~/.condarc), outside the
-# cask prefix, so `brew upgrade` can't remove them. Scripts find conda via conda-exec.
+# Python — keep conda envs in ~/.local/share/conda (envs_dirs/pkgs_dirs in ~/.condarc),
+# outside the cask prefix, so `brew upgrade` can't remove them. The conda-exec locator
+# and conda/condarc come with #7; until then configs expect ~/miniconda3.
 cask "miniconda"
 
 # Apps

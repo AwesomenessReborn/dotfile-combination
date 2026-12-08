@@ -53,8 +53,10 @@ brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose  # report 
 Miniconda comes from the `miniconda` cask. Before creating environments, make sure
 `~/.condarc` sets `envs_dirs` and `pkgs_dirs` to `~/.local/share/conda/…`: the cask's
 own prefix is replaced on upgrade, so environments stored inside it would be lost.
-Shell and agent configs locate conda through `scripts/conda-exec.sh` (#7), never a
-hardcoded path.
+The pieces that wire the cask up arrive with #7: `scripts/conda-exec.sh` (locates
+conda so no config hardcodes its path) and the tracked `conda/condarc`. Until #7 is
+merged, `zsh/.zshrc`, `claude/CLAUDE.md` and `opencode/AGENTS.md` still expect the
+legacy `~/miniconda3` install.
 
 > **Legacy script:** `archive/install.sh` exists as an optional convenience script that can auto-install dependencies and create symlinks, but the primary workflow is manual copy/transfer.
 
