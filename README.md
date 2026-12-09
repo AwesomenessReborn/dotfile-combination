@@ -47,7 +47,7 @@ split by machine role:
 
 | Role | Gets |
 |---|---|
-| every Mac | git, gh, fastfetch, shell tools (oh-my-posh, fzf, fnm, zsh-autosuggestions), neovim, tmux, ripgrep, fd, btop, htop, go, Claude Code, Codex, opencode, Miniconda, Tailscale |
+| every Mac | git, gh, fastfetch, shell tools (oh-my-posh, fzf, fnm, zsh-autosuggestions), neovim, tmux, ripgrep, fd, btop, htop, go, podman, Claude Code, Codex, opencode, Miniconda, Tailscale |
 | `client` (personal Mac) | adds the Tailscale app, iTerm2, Claude desktop, TypeWhisper, Google Drive, Chrome, Discord, Spotify, Notion, VS Code, Nerd Fonts |
 | `server` (headless Mac) | adds the `tailscale` daemon (joins the tailnet at boot, no login needed) |
 

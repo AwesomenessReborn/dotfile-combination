@@ -21,7 +21,7 @@ unless %w[client server].include?(role)
         "(or server). Got: #{role.empty? ? "nothing" : role.inspect}"
 end
 
-# ── Every Mac ─────────────────────────────────────────────────────────────────
+# -- Every Mac --------------------------------------------
 
 # Core
 brew "git"
@@ -46,13 +46,14 @@ brew "htop"
 
 # Dev tooling
 brew "go"                 # mactop source builds (mactopbr), ~/go/bin on PATH
+brew "podman"             # containers; first run: podman machine init && podman machine start
 
 # AI tooling
 cask "claude-code@latest"
 cask "codex"              # OpenAI Codex CLI
 brew "opencode"
 
-# Python — keep conda envs in ~/.local/share/conda (envs_dirs/pkgs_dirs in ~/.condarc),
+# Python - keep conda envs in ~/.local/share/conda (envs_dirs/pkgs_dirs in ~/.condarc),
 # outside the cask prefix, so `brew upgrade` can't remove them. The conda-exec locator
 # and conda/condarc come with #7; until then configs expect ~/miniconda3.
 cask "miniconda"
@@ -65,7 +66,7 @@ else
                           # (run as a system service: see `brew info tailscale`)
 end
 
-# ── Personal Macs only ────────────────────────────────────────────────────────
+# -- Personal Macs only --------------------------------------------
 
 if role == "client"
   tap "typewhisper/tap"
@@ -80,7 +81,7 @@ if role == "client"
   cask "notion"
   cask "visual-studio-code" # also links the `code` CLI
 
-  # Fonts (Nerd Font "Mono" variants) — only needed where a terminal draws text
+  # Fonts (Nerd Font "Mono" variants) - only needed where a terminal draws text
   cask "font-roboto-mono-nerd-font"     # iTerm2 profile font
   cask "font-jetbrains-mono-nerd-font"  # alacritty/common.toml base font (Alacritty optional on macOS)
 end
