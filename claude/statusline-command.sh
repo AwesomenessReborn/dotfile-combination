@@ -3,7 +3,7 @@
 # ~/.claude/statusline-command.sh
 #
 # Styled to match the oh-my-posh prompt theme
-# (source of truth: ~/.dotfiles/ohmyposh/default.json)
+# (source of truth: ohmyposh/default.json in this repo, ~/Dev/dotfile-combination on the Mac)
 # Segments: [time] user@host  os-icon  model   path  git-branch(status)  python  node  ctx%
 # Rendered on a single line (Claude Code statuslines are single-line).
 

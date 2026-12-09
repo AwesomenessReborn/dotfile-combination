@@ -46,7 +46,7 @@ alacritty.toml  (imports only)
 
 ```bash
 mkdir -p ~/.config/alacritty
-cd ~/.dotfiles/alacritty
+cd ~/Dev/dotfile-combination/alacritty   # or wherever the repo is cloned
 cp alacritty.toml common.toml colors-*.toml linux.toml ~/.config/alacritty/
 # macos.toml must NOT be copied here
 ```
@@ -55,7 +55,7 @@ cp alacritty.toml common.toml colors-*.toml linux.toml ~/.config/alacritty/
 
 ```bash
 mkdir -p ~/.config/alacritty
-cd ~/.dotfiles/alacritty
+cd ~/Dev/dotfile-combination/alacritty
 cp alacritty.toml common.toml colors-*.toml macos.toml ~/.config/alacritty/
 # linux.toml must NOT be copied here
 ```

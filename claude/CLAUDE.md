@@ -54,9 +54,10 @@
 
 ## Oh-My-Posh Prompt Theme
 
-- Config source of truth: `~/.dotfiles/ohmyposh/default.json`
+- Dotfiles repo: `~/Dev/dotfile-combination` on the Mac (Linux clones may live elsewhere)
+- Config source of truth: `~/Dev/dotfile-combination/ohmyposh/default.json`
 - Deployed to: `~/.config/ohmyposh/default.json` (on both Mac and Linux)
-- Detailed segment docs: `~/.dotfiles/ohmyposh/README.md`
+- Detailed segment docs: `~/Dev/dotfile-combination/ohmyposh/README.md`
 
 **Installation:**
 - macOS: `brew install oh-my-posh`
@@ -69,7 +70,7 @@ eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/default.json)"
 
 **Applying dotfile changes on Linux after `git pull`:**
 ```bash
-cp ~/.dotfiles/ohmyposh/default.json ~/.config/ohmyposh/default.json
+cp ~/Dev/dotfile-combination/ohmyposh/default.json ~/.config/ohmyposh/default.json   # use your clone's path
 exec zsh   # or source ~/.zshrc
 ```
 
