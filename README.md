@@ -43,13 +43,29 @@ Clone the repo and manually copy configs to their standard locations on the targ
 
 ### macOS packages
 
-`Brewfile` lists the Homebrew formulae, casks, and Nerd Fonts this setup expects.
-Install or verify them with:
+`Brewfile` lists the Homebrew formulae, casks, and Nerd Fonts this setup expects,
+split by machine role:
+
+| Role | Gets |
+|---|---|
+| every Mac | git, gh, fastfetch, shell tools (oh-my-posh, fzf, fnm, zsh-autosuggestions), neovim, tmux, ripgrep, fd, btop, htop, go, podman, Claude Code, Codex, opencode, Miniconda, Tailscale |
+| `client` (personal Mac) | adds the Tailscale app, iTerm2, Claude desktop, TypeWhisper, Google Drive, Chrome, Discord, Spotify, Notion, VS Code, Nerd Fonts |
+| `server` (headless Mac) | adds the `tailscale` daemon (joins the tailnet at boot, no login needed) |
+
+Set the role once per Mac; the Brewfile refuses to run without it:
 
 ```bash
+mkdir -p ~/.config && echo client > ~/.config/mac-role   # or: server
 brew bundle --file ~/Dev/dotfile-combination/Brewfile          # install missing
 brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose  # report only
+brew bundle cleanup --file ~/Dev/dotfile-combination/Brewfile  # list extras (add --force to remove)
 ```
+
+`HOMEBREW_MAC_ROLE=server brew bundle …` overrides the file for one run (Homebrew only
+passes `HOMEBREW_*` variables through to the Brewfile).
+
+On-demand tools such as `android-studio` and `rclone` are deliberately not listed:
+`brew install` them when needed, and `cleanup` keeps listing them until removed.
 
 Miniconda comes from the `miniconda` cask. Before creating environments, link
 `conda/condarc` to `~/.condarc` (conda-forge only; envs and package cache in
