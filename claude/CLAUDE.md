@@ -6,8 +6,8 @@
 
 | Type | Where | How |
 |---|---|---|
-| Dev code / projects | `/Dev/projects/` (local) | Git push to GitHub always |
-| Build artifacts | Excluded everywhere | .gitignore / .rclone-exclude |
+| Dev code / projects | `~/Dev/projects/` (local) | Git push to GitHub always; `~/Dev` also synced by Google Drive for desktop |
+| Build artifacts | Never committed | `.gitignore` (Drive sync copies them too, so prune `node_modules`/`.venv` you don't need) |
 | Research data, CSVs, recordings | `My Drive/...` (cloud only) | Google Drive desktop app, streamed on demand |
 
 **Rules:**
@@ -27,25 +27,37 @@
 - 512GB SSD — streaming data from Google Drive avoids filling local disk
 - Large files (CSVs, recordings) stay in cloud, available on demand
 - Code is small, fast to work with locally, and version-controlled via Git
-- rclone backup of /Dev/projects is a secondary safety net (in case of uncommitted local work)
+- Google Drive for desktop syncs `~/Dev`, Documents, Desktop and Downloads (Drive → **Computers**,
+  not My Drive) as a secondary safety net for uncommitted work. It is a live mirror, not a
+  point-in-time backup: deletions and corruption sync too (Drive trash keeps 30 days).
+- Each Mac syncs its own `~/Dev`; never point two machines at the same synced Dev folder —
+  move code between machines with git.
+- `My Drive/backups/dev/` is the **legacy rclone archive** (replaced 2026-12). Read-only
+  restore source; don't write to it or run the old rclone scripts.
 
 ## Python / Conda Environment
 
-- Miniconda3 at `/Users/hareee234/miniconda3` (Apple Silicon, osx-arm64)
-- Default environment for all Python work: **`torch-default`** (Python 3.12.12, PyTorch 2.9.1, NumPy, Pandas, Matplotlib, Jupyter, Google Cloud SDKs, 150+ packages)
-- Other envs: `base` (py3.13.9), `sample` (py3.11.14)
-- **Claude Code subshells are non-interactive — `.zshrc` is NOT sourced.** `conda activate` and bare `python` will both fail.
-- **ALWAYS use one of these patterns:**
-  1. Direct path (preferred): `/Users/hareee234/miniconda3/envs/torch-default/bin/python script.py`
-  2. conda run: `/Users/hareee234/miniconda3/bin/conda run -n torch-default python script.py`
-- Install packages: `/Users/hareee234/miniconda3/bin/conda run -n torch-default pip install <pkg>`
+- Miniconda (Apple Silicon, osx-arm64). **Its install location is an implementation detail** —
+  never hardcode it. `~/.local/bin/conda-exec` finds conda (standalone or Homebrew) and runs it.
+- Default environment for all Python work: **`torch-default`**. List envs with
+  `~/.local/bin/conda-exec env list`.
+- **Agent subshells may be non-interactive — `.zshrc` may not be sourced.** Don't rely on
+  `conda activate` or bare `python`.
+- **ALWAYS use these patterns:**
+  - Run: `~/.local/bin/conda-exec run --no-capture-output -n torch-default python script.py`
+  - Install packages: `~/.local/bin/conda-exec run --no-capture-output -n torch-default python -m pip install <pkg>`
+  - Need an absolute interpreter path (IDE, tool config)? Resolve it, don't hardcode it:
+    `~/.local/bin/conda-exec run -n torch-default python -c 'import sys; print(sys.executable)'`
+- If `conda-exec` or `torch-default` is missing, stop and report it. Never fall back to system
+  or Homebrew Python.
 - Never attempt bare `python`, `which python`, or `conda activate` in Bash tool calls
 
 ## Oh-My-Posh Prompt Theme
 
-- Config source of truth: `~/.dotfiles/ohmyposh/default.json`
+- Dotfiles repo: `~/Dev/dotfile-combination` on the Mac (Linux clones may live elsewhere)
+- Config source of truth: `~/Dev/dotfile-combination/ohmyposh/default.json`
 - Deployed to: `~/.config/ohmyposh/default.json` (on both Mac and Linux)
-- Detailed segment docs: `~/.dotfiles/ohmyposh/README.md`
+- Detailed segment docs: `~/Dev/dotfile-combination/ohmyposh/README.md`
 
 **Installation:**
 - macOS: `brew install oh-my-posh`
@@ -58,7 +70,7 @@ eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/default.json)"
 
 **Applying dotfile changes on Linux after `git pull`:**
 ```bash
-cp ~/.dotfiles/ohmyposh/default.json ~/.config/ohmyposh/default.json
+cp ~/Dev/dotfile-combination/ohmyposh/default.json ~/.config/ohmyposh/default.json   # use your clone's path
 exec zsh   # or source ~/.zshrc
 ```
 

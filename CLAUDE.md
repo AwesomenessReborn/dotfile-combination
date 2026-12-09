@@ -24,7 +24,8 @@ Where each config in the repo belongs on the system:
 | `alacritty/` | `~/.config/alacritty` — **platform-selective**, see below |
 | `ohmyposh/` | `~/.config/ohmyposh` |
 | `btop/` | `~/.config/btop` |
-| `neofetch/config.conf` | `~/.config/neofetch/config.conf` |
+| `neofetch/config.conf` | `~/.config/neofetch/config.conf` (Linux) |
+| `fastfetch/` | `~/.config/fastfetch` (macOS login banner) |
 | `htop/htoprc` | `~/.config/htop/htoprc` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `claude/settings.json` | `~/.claude/settings.json` |
@@ -34,12 +35,15 @@ Where each config in the repo belongs on the system:
 | `opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
 | `opencode/agents/` | `~/.config/opencode/agents/` |
 | `opencode/skills/` | `~/.config/opencode/skills/` |
+| `scripts/mac-health.sh` | `~/.local/bin/mac-health` (macOS only) |
+| `scripts/conda-exec.sh` | `~/.local/bin/conda-exec` (symlink; both platforms) |
+| `conda/condarc` | `~/.condarc` (symlink; both platforms) |
 
 ## Architecture
 
 ### Shell (`zsh/`)
 - `.zprofile`: Homebrew init (macOS only)
-- `.zshrc`: Sources `.zprofile`, initializes conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, and neofetch on login. Contains a custom `_show_backup_status()` widget that reads `~/Dev/backup-framework/last-backup-status`.
+- `.zshrc`: Sources `.zprofile`, initializes conda (install located via `conda-exec`, never a hardcoded path), oh-my-posh, fzf, fnm, and zsh-autosuggestions. On login it shows a fastfetch banner (interactive terminals only, not in tmux) and runs a throttled `mac-health` check. (The rclone backup dashboard was removed in 2026-12; macOS backups now use Google Drive for desktop — see README "Backups".) Loads `~/.zshrc.local` and iTerm2 shell integration when present.
 
 ### Neovim (`nvim/`)
 Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). All config is in `init.lua` (lazy.nvim bootstrap + plugin declarations) with modular plugin files under `lua/kickstart/plugins/`. User-added plugins go in `lua/custom/plugins/init.lua`.
@@ -86,24 +90,35 @@ paths or Mac-only values and must be **adapted, not copied**, on Linux:
 
 | File | Mac-specific content |
 |---|---|
-| `zsh/.zshrc`, `zsh/.zprofile` | Homebrew at `/opt/homebrew`, miniconda at `/Users/...` |
+| `zsh/.zshrc`, `zsh/.zprofile` | Homebrew at `/opt/homebrew`; Mac-only tool paths (conda itself is located by `conda-exec`) |
 | `git/.gitconfig` | Credential helper at `/opt/homebrew/bin/gh` |
 | `ssh/config` | `UseKeychain yes` (macOS-only directive) |
-| `claude/CLAUDE.md` | `/Users/...` conda paths, Google Drive CloudStorage mount, Homebrew fnm |
-| `opencode/AGENTS.md` | `/Users/hareee234/miniconda3/envs/torch-default/...` |
+| `claude/CLAUDE.md` | Google Drive CloudStorage mount, Homebrew fnm |
 | `opencode/opencode.json` | `github-copilot` provider + `openai/gpt-5.6-*` models; auth and model availability are per-machine |
 | `scripts/mac-health.sh` | macOS-only entirely |
 | `alacritty/macos.toml` | Copy `linux.toml` instead — see the Alacritty section above |
 
 Safe to copy verbatim on either platform: `nvim/`, `tmux/`, `btop/`, `htop/`,
-`neofetch/`, `ohmyposh/`, `claude/statusline-command.sh` (branches on `uname`),
-`claude/skills/`, `opencode/agents/`, `opencode/skills/`.
+`neofetch/`, `fastfetch/`, `ohmyposh/`, `claude/statusline-command.sh` (branches on `uname`),
+`claude/skills/`, `opencode/agents/`, `opencode/skills/`, `scripts/conda-exec.sh`, and
+`opencode/AGENTS.md` (needs `conda-exec` deployed; assumes a `torch-default` env).
 
 Linux shell overrides should go in `~/.zshrc.local` — **except** on `hari-linux-pc`,
 where `~/.zshrc` is maintained directly. See `HARI-LINUX-PC-SETUP.md`.
 
 Deployed Linux adaptations live only on their machine, not in this repo. After a
 `git pull`, re-adapt rather than re-copy. `AI-BOOTSTRAP.md` Step 3 covers the process.
+
+### Conda
+No config hardcodes the conda install location. `scripts/conda-exec.sh` is the single
+place that knows install layouts (standalone `~/miniconda3`, Homebrew cask, `/opt/miniconda3`);
+agents call `~/.local/bin/conda-exec run --no-capture-output -n ENV ...`. See
+`docs/conda-decoupling.md` and `docs/conda-homebrew-migration.md`.
+
+Channels: **conda-forge only**, strict priority (`conda/condarc`). The install's own
+`<base>/.condarc` ships `channels: [defaults]` and conda merges channel lists, so
+`defaults` must also be removed there (README step 4) — re-check after cask upgrades
+with `conda-exec config --show channels`. Never install into `base` (built from `defaults`).
 
 ### Claude Code settings.json
 `claude/settings.json` cannot be deployed by an agent — Claude Code's permission

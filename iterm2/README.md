@@ -59,9 +59,37 @@ fc-cache -fv
 
 ## Using on macOS (iTerm2)
 
-1. Open iTerm2 → Preferences → Profiles → Colors → **Color Presets…** → Import
+### Colors
+1. Open iTerm2 → Settings → Profiles → Colors → **Color Presets…** → Import
 2. Select `Default-dark.itermcolors` or `Default-light.itermcolors`
 3. Apply the preset
+
+### Font and margins (current macOS setup, restored 2026-12-06)
+
+| Setting | Where in iTerm2 Settings | Value |
+|---|---|---|
+| Font | Profiles → **Default** → Text → Font | **RobotoMono Nerd Font Mono**, 12 (`RobotoMonoNFM`) |
+| Side margins | Appearance → Panes | **12** px |
+| Top & bottom margins | Appearance → Panes | **8** px |
+
+The font is installed by the `font-roboto-mono-nerd-font` cask; use the **Mono**
+variant so Nerd Font icons stay single-width. Margins are global, not per-profile
+(plist keys `TerminalMargin` / `TerminalVMargin`).
+
+Set these in the Settings UI. iTerm2 holds its preferences in memory and writes
+them back, so editing `~/Library/Preferences/com.googlecode.iterm2.plist` while it
+runs is overwritten. Check afterwards with:
+
+```bash
+defaults read com.googlecode.iterm2 TerminalMargin    # 12
+defaults read com.googlecode.iterm2 TerminalVMargin   # 8
+```
+
+### Shell integration
+`zsh/.zshrc` sources `~/.iterm2_shell_integration.zsh` when present. Install it from
+iTerm2 → **Install Shell Integration**, or download the file directly; the menu
+installer appends a `source` line to `~/.zshrc`, which here is a symlink into this
+repo, so remove that duplicate line if it appears.
 
 ## Using on Linux — Alacritty
 

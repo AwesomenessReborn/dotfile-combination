@@ -1,10 +1,16 @@
 [[ -r ~/.zprofile ]] && source ~/.zprofile
 
-if [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
-    . "$HOME/miniconda3/etc/profile.d/conda.sh"
-else
-    export PATH="$HOME/miniconda3/bin:$PATH"
-fi
+# Conda: the install location is resolved by conda-exec (scripts/conda-exec.sh,
+# deployed to ~/.local/bin), so this works for standalone and Homebrew installs.
+# ${exe:A:h:h} resolves symlinks (Homebrew's /opt/homebrew/bin/conda) to the base
+# prefix. Sourcing conda.sh defines `conda activate` without auto-activating base
+# and without the Python startup cost of `eval "$(conda shell.zsh hook)"`.
+# No conda found -> skip silently (no fallback Python is put on PATH).
+_conda_exe=$CONDA_EXE
+[[ -x "$_conda_exe" ]] || _conda_exe=$(conda-exec --print 2>/dev/null)
+[[ -n "$_conda_exe" && -r "${_conda_exe:A:h:h}/etc/profile.d/conda.sh" ]] \
+  && . "${_conda_exe:A:h:h}/etc/profile.d/conda.sh"
+unset _conda_exe
 
 command -v oh-my-posh >/dev/null 2>&1 && eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/default.json)"
 
@@ -55,25 +61,25 @@ unset _zsh_autosuggest
 # _print_disk /     "/"
 # _print_disk /home "/home"
 
-# Backup dashboard widget (macOS only — guarded so a missing file doesn't error)
-if [[ -r "$HOME/Dev/backup-framework/terminal-dashboard.zsh" ]]; then
-  source "$HOME/Dev/backup-framework/terminal-dashboard.zsh"
-  terminal_dashboard_startup
-fi
 
+# STM32CubeProgrammer CLI — only when the app is installed
+_stm32_prg="/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/bin"
+[[ -d "$_stm32_prg" ]] && export STM32_PRG_PATH="$_stm32_prg"
+unset _stm32_prg
 
-export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/bin
+# mactop built from a local checkout of the fork (override with MACTOP_SRC)
+MACTOP_SRC="${MACTOP_SRC:-$HOME/Dev/projects/public/mactop/mactop}"
 
 mactopb() {
   if [[ -t 2 ]]; then
     printf "\n⚠️  Using build-from-source mactop\n" >&2
     sleep 1.5
   fi
-  /Users/hareee234/Dev/projects/public/mactop/mactop/mactop "$@"
+  "$MACTOP_SRC/mactop" "$@"
 }
 
 mactop_build_if_needed() {
-  local repo="/Users/hareee234/Dev/projects/public/mactop/mactop"
+  local repo="$MACTOP_SRC"
   local bin="$repo/mactop"
   local newest_source=""
   local src
@@ -111,7 +117,7 @@ mactop_build_if_needed() {
 
   (
     cd "$repo" || exit 1
-    /opt/homebrew/bin/go build -o mactop main.go
+    go build -o mactop main.go
   )
 }
 
@@ -121,8 +127,14 @@ mactopbr() {
     sleep 1.5
   fi
   mactop_build_if_needed || return 1
-  /Users/hareee234/Dev/projects/public/mactop/mactop/mactop "$@"
+  "$MACTOP_SRC/mactop" "$@"
 }
+
+# Login banner: fastfetch (config: fastfetch/config.jsonc, mirrors the old neofetch one).
+# Interactive terminal shells only, and not in tmux panes or agent/IDE subshells.
+if [[ -o interactive && -t 1 && -z "${TMUX:-}" ]] && command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi
 
 # mac-health: low-noise system health check (throttled to once per 3h, skips tmux)
 if [[ -o interactive && -z "${TMUX:-}" ]] && command -v mac-health >/dev/null 2>&1; then
@@ -137,6 +149,12 @@ if [[ -o interactive && -z "${TMUX:-}" ]] && command -v mac-health >/dev/null 2>
 fi
 
 # Per-machine overrides (not tracked in dotfiles) — Linux paths, work-box tweaks, etc.
-[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+# iTerm2 shell integration. An if-block rather than `test && source`, so a missing
+# file doesn't leave startup exiting 1 (oh-my-posh would show xERROR on the first prompt).
+if [[ -r "$HOME/.iterm2_shell_integration.zsh" ]]; then
+  source "$HOME/.iterm2_shell_integration.zsh"
+fi

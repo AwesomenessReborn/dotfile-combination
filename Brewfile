@@ -54,8 +54,8 @@ cask "codex"              # OpenAI Codex CLI
 brew "opencode"
 
 # Python - keep conda envs in ~/.local/share/conda (envs_dirs/pkgs_dirs in ~/.condarc),
-# outside the cask prefix, so `brew upgrade` can't remove them. The conda-exec locator
-# and conda/condarc come with #7; until then configs expect ~/miniconda3.
+# outside the cask prefix, so `brew upgrade` can't remove them. Link conda/condarc and
+# scripts/conda-exec.sh first (README manual step 4); configs find conda via conda-exec.
 cask "miniconda"
 
 # Tailnet for ssh/config hosts (personal-linux, MEMS, memsmini)

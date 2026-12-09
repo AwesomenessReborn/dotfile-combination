@@ -45,7 +45,7 @@ Last updated: 2026-08-16
 | Alacritty migration | Not installed. Repo standardizes on it for both platforms; requires JetBrainsMono Nerd Font **Mono** variant. Decide what happens to kitty. |
 | `~/.ssh/config` | Doesn't exist — copy from `ssh/config`, remove `UseKeychain yes` (macOS-only) |
 | git credential helper | `~/.gitconfig` has **no** credential helper section at all on this machine. Add one using plain `gh` (not the Homebrew path) after `gh auth login`. |
-| rclone / cloud data | Not configured. No Google Drive mount on Linux (macOS-only app). Blocks porting `_show_backup_status()`. |
+| rclone / cloud data | Not configured. No Google Drive mount on Linux (macOS-only app). (The backup status widget this blocked was removed in 2026-12; nothing to port.) |
 
 ---
 
@@ -56,8 +56,8 @@ These files in the repo are Mac-specific and will regress this machine if copied
 
 | Repo file | Problem on Linux |
 |---|---|
-| `claude/CLAUDE.md` | `/Users/hareee234/...` conda + Google Drive CloudStorage paths, Homebrew fnm |
-| `opencode/AGENTS.md` | `/Users/hareee234/miniconda3/envs/torch-default/...` |
+| `claude/CLAUDE.md` | Google Drive CloudStorage paths, Homebrew fnm; default env `torch-default` (this machine uses `torch5070`) |
+| `opencode/AGENTS.md` | Default env `torch-default` (this machine uses `torch5070`); needs `scripts/conda-exec.sh` at `~/.local/bin/conda-exec` |
 | `opencode/opencode.json` | `github-copilot` provider + `openai/gpt-5.6-sol` — neither is available here; this machine authenticates `opencode-go` only |
 | `zsh/.zshrc`, `zsh/.zprofile` | Homebrew paths |
 | `git/.gitconfig` | `/opt/homebrew/bin/gh` credential helper |

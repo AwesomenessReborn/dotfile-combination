@@ -77,15 +77,6 @@ MAX_RSS_GB=$(awk "BEGIN { printf \"%.1f\", ${MAX_RSS_KB:-0} / (1024*1024) }")
 DISK_PCT=$(df / 2>/dev/null | awk 'NR==2{gsub(/%/,"",$5); print $5+0}')
 DISK_PCT=${DISK_PCT:-0}
 
-# ── 9. Backup status ───────────────────────────────────────────────────────────
-BACKUP_FILE="$HOME/Dev/backup-framework/last-backup-status"
-BACKUP_STATUS=""
-BACKUP_TIME=""
-if [[ -f "$BACKUP_FILE" ]]; then
-  BACKUP_STATUS=$(awk -F= '/^status/{print $2}' "$BACKUP_FILE")
-  BACKUP_TIME=$(awk -F= '/^time/{print $2}' "$BACKUP_FILE")
-fi
-
 # ── 10. Dotfile sanity ─────────────────────────────────────────────────────────
 FNM_COUNT=$(grep -c 'fnm env' "$HOME/.zshrc" 2>/dev/null || echo 0)
 ZSHRC_SYMLINK="no"
@@ -185,11 +176,6 @@ elif [[ "$DISK_PCT" -ge 85 ]]; then
   WARNINGS+=("Disk / at ${DISK_PCT}%.")
 fi
 
-# 9. Backup — separate from memory health
-if [[ "$BACKUP_STATUS" == "failed" ]]; then
-  WARNINGS+=("Backup: last run failed (${BACKUP_TIME}). Check ~/Dev/backup-framework/backup.log")
-fi
-
 # ── Recommendation ─────────────────────────────────────────────────────────────
 if $SWAP_IS_CRITICAL; then
   if $MEM_PRESSURE_LOW; then
@@ -221,11 +207,6 @@ if [[ "$MODE" == "debug" ]]; then
   printf "  vm_occupied_line = %s\n"  "${VM_OCCUPIED_LINE:-n/a}"
   printf "  vm_wired_line    = %s\n"  "${VM_WIRED_LINE:-n/a}"
   printf "  mem_free_line    = %s\n"  "${MEM_FREE_LINE:-n/a}"
-  if [[ -f "$BACKUP_FILE" ]]; then
-    printf "  backup_file      = %s\n"  "$(tr '\n' '|' < "$BACKUP_FILE")"
-  else
-    printf "  backup_file      = not found\n"
-  fi
   echo "  --- parsed values ---"
   printf "  uptime_days      = %s\n"   "$UPTIME_DAYS"
   printf "  phys_gb          = %s\n"   "$PHYS_GB"
@@ -243,8 +224,6 @@ if [[ "$MODE" == "debug" ]]; then
   printf "  max_proc         = %s\n"   "${MAX_PROC:-n/a}"
   printf "  max_rss_gb       = %s\n"   "$MAX_RSS_GB"
   printf "  disk_pct         = %s%%\n" "$DISK_PCT"
-  printf "  backup_status    = %s\n"   "${BACKUP_STATUS:-n/a}"
-  printf "  backup_time      = %s\n"   "${BACKUP_TIME:-n/a}"
   printf "  fnm_calls        = %s\n"   "$FNM_COUNT"
   printf "  zshrc_symlink    = %s\n"   "$ZSHRC_SYMLINK"
   echo ""
@@ -269,7 +248,6 @@ if [[ "$MODE" == "full" ]]; then
   printf "  Compressor RAM      %s GB occupied\n"    "$OCCUPIED_GB"
   printf "  Zombies             %d\n"                "$ZOMBIE_COUNT"
   printf "  Disk /              %d%%\n"              "$DISK_PCT"
-  printf "  Backup              %s (%s)\n"           "${BACKUP_STATUS:-never}" "${BACKUP_TIME:--}"
   echo ""
   echo "  Top processes by RSS:"
   while IFS= read -r line; do

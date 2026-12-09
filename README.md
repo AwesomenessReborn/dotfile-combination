@@ -14,7 +14,8 @@ dotfile-combination/
 ├── ssh/            SSH client config (no private keys)
 ├── ohmyposh/       oh-my-posh prompt theme (default.json)
 ├── btop/           btop resource monitor config
-├── neofetch/       neofetch display config
+├── neofetch/       neofetch display config (Linux)
+├── fastfetch/      fastfetch login banner (macOS; mirrors the neofetch layout)
 ├── htop/           htop process monitor config
 ├── iterm2/         iTerm2 color scheme (.itermcolors) + Linux equivalents (Alacritty, Kitty)
 ├── claude/         Claude Code instructions, settings, statusline, and skills
@@ -66,13 +67,11 @@ passes `HOMEBREW_*` variables through to the Brewfile).
 On-demand tools such as `android-studio` and `rclone` are deliberately not listed:
 `brew install` them when needed, and `cleanup` keeps listing them until removed.
 
-Miniconda comes from the `miniconda` cask. Before creating environments, make sure
-`~/.condarc` sets `envs_dirs` and `pkgs_dirs` to `~/.local/share/conda/…`: the cask's
-own prefix is replaced on upgrade, so environments stored inside it would be lost.
-The pieces that wire the cask up arrive with #7: `scripts/conda-exec.sh` (locates
-conda so no config hardcodes its path) and the tracked `conda/condarc`. Until #7 is
-merged, `zsh/.zshrc`, `claude/CLAUDE.md` and `opencode/AGENTS.md` still expect the
-legacy `~/miniconda3` install.
+Miniconda comes from the `miniconda` cask. Before creating environments, link
+`conda/condarc` to `~/.condarc` (conda-forge only; envs and package cache in
+`~/.local/share/conda/`, since the cask's prefix is replaced on upgrade) and
+`scripts/conda-exec.sh` to `~/.local/bin/conda-exec`, which shell and agent configs use
+to locate conda instead of a hardcoded path. See manual step 4.
 
 > **Legacy script:** `archive/install.sh` exists as an optional convenience script that can auto-install dependencies and create symlinks, but the primary workflow is manual copy/transfer.
 
@@ -117,9 +116,18 @@ See `alacritty/README.md` for the full layering explanation and install steps.
 
 ### `zsh/`
 - `.zprofile` — Homebrew env (macOS)
-- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, backup status widget
+- `.zshrc` — conda, oh-my-posh, fzf, fnm, zsh-autosuggestions, fastfetch login banner
+  (interactive terminals only, skipped in tmux), throttled `mac-health` check
+- `scripts/mac-health.sh` — macOS health check; install with
+  `ln -s ~/Dev/dotfile-combination/scripts/mac-health.sh ~/.local/bin/mac-health`
+- `scripts/conda-exec.sh` — finds the conda install (standalone or Homebrew) and runs it;
+  used by `.zshrc` and agent instructions. Install with
+  `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec`
+- `conda/condarc` — conda config: **conda-forge only** (strict priority; no Anaconda ToS),
+  envs and package cache in `~/.local/share/conda/` so cask upgrades can't remove them.
+  Install with `ln -s ~/Dev/dotfile-combination/conda/condarc ~/.condarc`
 
-> **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, miniconda at `~/miniconda3`, fnm via brew. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
+> **macOS-specific paths in `.zshrc`:** Homebrew at `/opt/homebrew`, fnm via brew. Conda is located by `scripts/conda-exec.sh` (install it to `~/.local/bin/conda-exec`), so no conda path is hardcoded. On Ubuntu, create a `~/.zshrc.local` with Linux-compatible overrides and source it from `.zshrc`.
 
 ### `git/`
 - `.gitconfig` — name, email, default branch `main`, gh credential helper
@@ -140,10 +148,18 @@ Custom oh-my-posh prompt theme — see `ohmyposh/README.md` for full segment doc
 - Install on Linux: `curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin`
 
 ### `btop/`
-btop++ resource monitor config. Catppuccin-themed.
+btop++ resource monitor config. Gruvbox Dark theme. Copy rather than symlink:
+btop rewrites `btop.conf` on exit (`save_config_on_exit = true`). Same for `htop/htoprc`.
 
 ### `neofetch/`
 Custom neofetch display config showing OS, CPU, GPU, memory, shell, and terminal info.
+Linux only in practice: neofetch is no longer in Homebrew, so macOS uses fastfetch.
+
+### `fastfetch/`
+`config.jsonc` — the macOS login banner run by `.zshrc`. Same fields as
+`neofetch/config.conf` (OS, host, kernel, uptime, packages, shell, resolution,
+DE/WM/theme, terminal + font, CPU, GPU, memory in MiB, color blocks).
+Symlink: `ln -s ~/Dev/dotfile-combination/fastfetch ~/.config/fastfetch`.
 
 ### `htop/`
 htop process monitor preferences — column layout, sort order, color scheme.
@@ -152,13 +168,15 @@ htop process monitor preferences — column layout, sort order, color scheme.
 - `Default-dark.itermcolors` / `Default-light.itermcolors` — importable iTerm2 color presets
 - `alacritty-colors.toml` — same palette for Alacritty on Linux
 - `kitty-colors.conf` — same palette for Kitty on Linux
-- Font: **RobotoMono Nerd Font** at 12pt (install from [nerdfonts.com](https://www.nerdfonts.com/font-downloads))
+- Font: **RobotoMono Nerd Font Mono** at 12pt on the Default profile
+- Margins (global): side 12 px, top/bottom 8 px
 - 5% transparency, blinking cursor, bold+italic enabled, 120×45 default window
 
-> **Linux:** iTerm2 is macOS-only. **Resolved:** standardized on Alacritty for both
-> platforms — see `alacritty/`, which is now the maintained config. The palette here
-> is still the source of truth; `alacritty/colors-iterm2-dark.toml` is the port of it.
-> The RobotoMono font note below is superseded by JetBrainsMono Nerd Font.
+> **macOS:** iTerm2 is the terminal in daily use; see `iterm2/README.md` for how to
+> reapply the font and margins on a clean install.
+> **Linux:** iTerm2 is macOS-only, so Linux uses Alacritty (`alacritty/`). The palette
+> here is the source of truth; `alacritty/colors-iterm2-dark.toml` is the port of it.
+> Alacritty's fonts (JetBrainsMono / Hack) apply only to Alacritty.
 
 ### `claude/`
 Claude Code global config reference (macOS paths — adjust for Linux):
@@ -184,6 +202,14 @@ same name remain separate when their platform-specific frontmatter differs.
 2. **gh CLI auth** — `gh auth login`
 3. **Nerd Font** — install **JetBrainsMono Nerd Font** (the `Mono` variant) for icons in nvim + oh-my-posh. Exact commands in `alacritty/README.md`.
 4. **conda/miniconda** — install separately: https://docs.conda.io/en/latest/miniconda.html
+   (any location `scripts/conda-exec.sh` knows; on macOS the `miniconda` cask), then
+   `ln -s ~/Dev/dotfile-combination/scripts/conda-exec.sh ~/.local/bin/conda-exec` and
+   `ln -s ~/Dev/dotfile-combination/conda/condarc ~/.condarc`.
+   The install's own `.condarc` lists `channels: [defaults]`, and conda **merges** channel
+   lists rather than overriding them, so also run (again after every `brew upgrade --cask miniconda`):
+   `conda-exec config --file "$(conda-exec info --base)/.condarc" --remove channels defaults`
+   — then `conda-exec config --show channels` should list only `conda-forge`.
+   See `docs/conda-decoupling.md`.
 5. **Ubuntu: `.zshrc.local`** — create `~/.zshrc.local` with Linux overrides and add `source ~/.zshrc.local` to the bottom of `~/.zshrc`
 6. **Tailscale** — `curl -fsSL https://tailscale.com/install.sh | sh` then `sudo tailscale up` to join your tailnet
 7. **OpenSSH server** — `sudo apt install -y openssh-server && sudo systemctl enable --now ssh` for remote access over Tailscale or LAN
@@ -201,4 +227,17 @@ cp ~/.config/foo/config.toml dotfile-combination/foo/config.toml
 - SSH private keys are **not** tracked (`ssh/id_*` is in `.gitignore`)
 - API keys / tokens → use a `.env` file + add to `.gitignore`
 - Machine-specific settings → use `~/.zshrc.local` (not tracked)
-- **rclone** (`~/.config/rclone/rclone.conf`) contains OAuth tokens — **not tracked**. Set up manually: `rclone config` and authenticate with Google Drive
+- **rclone** (`~/.config/rclone/rclone.conf`) contains OAuth tokens — **not tracked**. Only needed to read the legacy `My Drive/backups/dev/` archive from a machine without the Drive app.
+
+## Backups (macOS)
+
+Google Drive for desktop (`google-drive` cask, signed in by hand) syncs `~/Dev`,
+Documents, Desktop and Downloads; add them under Drive → Preferences → **My Mac**.
+This replaced the rclone/cron backup and its terminal dashboard in 2026-12.
+
+- It is a **live mirror**, not a restore point: deletions and corruption sync too
+  (Drive trash keeps 30 days). Use Time Machine for point-in-time restores.
+- GitHub stays the source of truth for code; Drive covers uncommitted work.
+- Each Mac syncs its own `~/Dev`. Don't share one synced Dev folder between machines.
+- On a clean install, restore projects **before** adding `~/Dev` to Drive sync: copy
+  `My Drive/backups/dev/` (legacy archive) into an empty `~/Dev/projects` in Finder.
