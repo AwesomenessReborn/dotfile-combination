@@ -13,6 +13,10 @@ HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
 SAVEHIST=50000
 
+# Treat / as a word boundary, so ⌥←/→ and ⌥⌫ (iTerm2 Natural Text Editing) stop
+# at each path component instead of jumping over or deleting the whole path.
+WORDCHARS=${WORDCHARS//\/}
+
 # Show more matches in the Ctrl-R history picker (fzf defaults to 40%).
 FZF_CTRL_R_OPTS='--height 70%'
 command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
