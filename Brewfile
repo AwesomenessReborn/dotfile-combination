@@ -1,13 +1,32 @@
-# macOS packages for this dotfiles setup.
-# Install everything: brew bundle --file ~/Dev/dotfile-combination/Brewfile
-# Check what's missing: brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose
+# macOS packages for this dotfiles setup, split by machine role.
+#
+# Each Mac declares its role once:
+#   echo client > ~/.config/mac-role   # personal Mac (laptop): everything below
+#   echo server > ~/.config/mac-role   # headless Mac (e.g. Mac mini): no desktop apps or fonts
+# HOMEBREW_MAC_ROLE=client|server overrides the file for one run (brew only passes HOMEBREW_* vars).
+#
+# Install missing:     brew bundle --file ~/Dev/dotfile-combination/Brewfile
+# Report only:         brew bundle check --file ~/Dev/dotfile-combination/Brewfile --verbose
+# Not in this file:    brew bundle cleanup --file ~/Dev/dotfile-combination/Brewfile
+#
+# On-demand tools (e.g. android-studio, rclone) stay out on purpose: install them by hand
+# when needed, and `brew bundle cleanup` will keep listing them as a reminder to remove them.
 
-tap "typewhisper/tap"
+role_file = File.expand_path("~/.config/mac-role")
+role = ENV.fetch("HOMEBREW_MAC_ROLE") { File.exist?(role_file) ? File.read(role_file).strip : "" }
+unless %w[client server].include?(role)
+  # No default on purpose: guessing "server" on a laptop would make `brew bundle cleanup`
+  # offer to remove every desktop app.
+  raise "Brewfile: set the machine role first: echo client > ~/.config/mac-role " \
+        "(or server). Got: #{role.empty? ? "nothing" : role.inspect}"
+end
 
-# Core / already part of the base install
+# ── Every Mac ─────────────────────────────────────────────────────────────────
+
+# Core
 brew "git"
 brew "gh"
-brew "fastfetch"          # neofetch was removed from Homebrew; neofetch/config.conf kept for Linux
+brew "fastfetch"          # login banner; neofetch was removed from Homebrew (config kept for Linux)
 
 # Shell (zsh/.zshrc)
 brew "oh-my-posh"
@@ -27,7 +46,10 @@ brew "htop"
 
 # Dev tooling
 brew "go"                 # mactop source builds (mactopbr), ~/go/bin on PATH
-brew "rclone"             # read-only access to the legacy My Drive/backups/dev archive
+
+# AI tooling
+cask "claude-code@latest"
+cask "codex"              # OpenAI Codex CLI
 brew "opencode"
 
 # Python — keep conda envs in ~/.local/share/conda (envs_dirs/pkgs_dirs in ~/.condarc),
@@ -35,19 +57,30 @@ brew "opencode"
 # and conda/condarc come with #7; until then configs expect ~/miniconda3.
 cask "miniconda"
 
-# Apps
-cask "tailscale-app"      # tailnet for ssh/config hosts: personal-linux, MEMS, memsmini
-cask "iterm2"
-cask "claude-code@latest"
-cask "claude"             # Claude desktop app
-cask "typewhisper/tap/typewhisper"
-cask "google-drive"       # Drive for desktop: syncs ~/Dev, Documents, Desktop, Downloads (replaces rclone backup)
-cask "google-chrome"
-cask "discord"
-cask "spotify"
-cask "notion"
-cask "visual-studio-code"  # also links the `code` CLI
+# Tailnet for ssh/config hosts (personal-linux, MEMS, memsmini)
+if role == "client"
+  cask "tailscale-app"    # menu-bar app; connects once a user is logged in
+else
+  brew "tailscale"        # daemon only, so a headless Mac joins the tailnet at boot
+                          # (run as a system service: see `brew info tailscale`)
+end
 
-# Fonts (Nerd Font "Mono" variants)
-cask "font-roboto-mono-nerd-font"     # iTerm2 profile font
-cask "font-jetbrains-mono-nerd-font"  # alacritty/common.toml base font (Alacritty optional on macOS)
+# ── Personal Macs only ────────────────────────────────────────────────────────
+
+if role == "client"
+  tap "typewhisper/tap"
+
+  cask "iterm2"
+  cask "claude"             # Claude desktop app
+  cask "typewhisper/tap/typewhisper"
+  cask "google-drive"       # Drive for desktop: syncs ~/Dev, Documents, Desktop, Downloads
+  cask "google-chrome"
+  cask "discord"
+  cask "spotify"
+  cask "notion"
+  cask "visual-studio-code" # also links the `code` CLI
+
+  # Fonts (Nerd Font "Mono" variants) — only needed where a terminal draws text
+  cask "font-roboto-mono-nerd-font"     # iTerm2 profile font
+  cask "font-jetbrains-mono-nerd-font"  # alacritty/common.toml base font (Alacritty optional on macOS)
+end
